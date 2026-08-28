@@ -490,75 +490,100 @@ WHY CHOOSE KIANGINI ICT CENTRE
 LATEST ANNOUNCEMENTS
 =================================================== -->
 
-<section class="news-section">
+<section class="news-section" id="announcements">
 
-    <div class="container">
+```
+<div class="container">
 
-        <div class="section-header" data-aos="fade-up">
+    <!-- ===============================
+    SECTION HEADER
+    ================================ -->
 
-            <span class="section-tag">
+    <div class="section-header" data-aos="fade-up">
 
-                LATEST UPDATES
+        <span class="section-tag">
+            LATEST UPDATES
+        </span>
 
-            </span>
+        <h2>
+            Announcements
+        </h2>
 
-            <h2>
+        <p>
+            Stay informed with the latest notices,
+            important updates, and ICT Centre information.
+        </p>
 
-                Announcements
+    </div>
 
-            </h2>
 
-            <p>
+    <!-- ===============================
+    ANNOUNCEMENTS GRID
+    ================================ -->
 
-                Stay informed with the latest notices and ICT updates.
+    <div class="news-grid">
 
-            </p>
+        {% for announcement in announcements %}
 
-        </div>
+            <article
+                class="news-card"
+                data-aos="fade-up"
+                data-aos-delay="{{ forloop.counter0 }}00"
+            >
 
-        <div class="news-grid">
-
-            {% for announcement in announcements %}
-
-            <article class="news-card"
-                     data-aos="fade-up"
-                     data-aos-delay="{{ forloop.counter0|add:'0' }}00">
+                <!-- ===============================
+                ANNOUNCEMENT DATE
+                ================================ -->
 
                 <div class="news-date">
 
                     <span>
-
                         {{ announcement.created_at|date:"d" }}
-
                     </span>
 
                     <small>
-
                         {{ announcement.created_at|date:"M"|upper }}
-
                     </small>
 
                 </div>
 
+
+                <!-- ===============================
+                ANNOUNCEMENT CONTENT
+                ================================ -->
+
                 <div class="news-content">
 
+                    <span class="news-category">
+                        ICT UPDATE
+                    </span>
+
                     <h3>
-
                         {{ announcement.title }}
-
                     </h3>
 
                     <p>
-
                         {{ announcement.content|truncatewords:25 }}
-
                     </p>
 
-                    <a href="{% url 'announcement_detail' announcement.pk %}">
 
-                        Read More
+                    <!-- ===============================
+                    READ MORE
+                    ================================ -->
 
-                        <i class="fas fa-arrow-right"></i>
+                    <a
+                        href="{% url 'announcement_detail' announcement.pk %}"
+                        class="news-link"
+                    >
+
+                        <span>
+                            Read More
+                        </span>
+
+                        <i
+                            class="fas fa-arrow-right"
+                            aria-hidden="true">
+                        </i>
 
                     </a>
 
@@ -566,33 +591,45 @@ LATEST ANNOUNCEMENTS
 
             </article>
 
-            {% empty %}
+        {% empty %}
 
-            <div class="empty-announcement">
+            <!-- ===============================
+            EMPTY STATE
+            ================================ -->
 
-                <i class="fas fa-bullhorn"></i>
+            <div
+                class="empty-announcement"
+                data-aos="fade-up"
+            >
+
+                <div class="empty-announcement-icon">
+
+                    <i
+                        class="fas fa-bullhorn"
+                        aria-hidden="true">
+                    </i>
+
+                </div>
 
                 <h3>
-
                     No Announcements Available
-
                 </h3>
 
                 <p>
-
-                    New announcements will appear here when published.
-
+                    There are currently no published announcements.
+                    New ICT Centre updates and notices will appear here.
                 </p>
 
             </div>
 
-            {% endfor %}
-
-        </div>
+        {% endfor %}
 
     </div>
 
+</div>
+
 </section>
+
 
 
 <!-- ===================================================

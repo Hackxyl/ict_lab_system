@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
+from django.shortcuts import render,redirect
 from django.utils import timezone
 from datetime import timedelta
 
@@ -71,8 +74,96 @@ def about(request):
     return render(request, "about.html")
 
 
+# =========================
+# CONTACT PAGE
+# =========================
+
+
 def contact(request):
-    return render(request, "contact.html")
+
+    if request.method == "POST":
+
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        subject = request.POST.get("subject", "").strip()
+        message = request.POST.get("message", "").strip()
+
+
+        # =========================
+        # VALIDATION
+        # =========================
+
+        if not name or not email or not subject or not message:
+
+            messages.error(
+                request,
+                "Please complete all required fields."
+            )
+
+            return redirect("contact")
+
+
+        try:
+
+            email_body = f"""
+New Contact Message — Kiangini ICT Centre
+
+Name:
+{name}
+
+Email:
+{email}
+
+Subject:
+{subject}
+
+Message:
+{message}
+"""
+
+
+            send_mail(
+
+                subject=f"Kiangini ICT Centre — {subject}",
+
+                message=email_body,
+
+                from_email=settings.DEFAULT_FROM_EMAIL,
+
+                recipient_list=[
+                    settings.EMAIL_HOST_USER
+                ],
+
+                fail_silently=False,
+
+            )
+
+
+            messages.success(
+                request,
+                "Your message has been sent successfully. "
+                "Our ICT team will get back to you soon."
+            )
+
+
+        except Exception as e:
+
+            print("CONTACT EMAIL ERROR:", e)
+
+            messages.error(
+                request,
+                "We could not send your message at the moment. "
+                "Please try again later."
+            )
+
+
+        return redirect("contact")
+
+
+    return render(
+        request,
+        "contact.html"
+    )
 
 
 def features(request):

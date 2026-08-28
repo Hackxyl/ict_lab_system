@@ -18,7 +18,7 @@ def send_announcement_email(sender, instance, created, **kwargs):
     send_mail(
         subject=f"New Announcement: {instance.title}",
         message=instance.message,
-        from_email="ictdepartment@gmail.com",
+        from_email="hackxyl58@gmail.com",
         recipient_list=list(emails),
         fail_silently=False,
     )

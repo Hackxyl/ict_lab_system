@@ -265,7 +265,7 @@ Message:
 {message}
 """,
             from_email=email,
-            recipient_list=["ictdepartment@gmail.com"],
+            recipient_list=["hackxyl58@gmail.com"],
         )
 
         messages.success(request, "Message sent successfully")

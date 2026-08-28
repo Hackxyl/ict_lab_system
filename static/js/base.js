@@ -713,3 +713,61 @@ e.preventDefault();
 
 
 });
+
+/*==================================================
+CONTACT ALERTS
+==================================================*/
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const alerts =
+        document.querySelectorAll(".contact-alerts .alert");
+
+
+    alerts.forEach(alert => {
+
+        const closeButton =
+            alert.querySelector(".alert-close");
+
+
+        /* Close manually */
+
+        if (closeButton) {
+
+            closeButton.addEventListener("click", () => {
+
+                hideAlert(alert);
+
+            });
+
+        }
+
+
+        /* Automatically disappear */
+
+        setTimeout(() => {
+
+            if (document.body.contains(alert)) {
+
+                hideAlert(alert);
+
+            }
+
+        }, 5000);
+
+    });
+
+
+    function hideAlert(alert) {
+
+        alert.classList.add("alert-hide");
+
+        setTimeout(() => {
+
+            alert.remove();
+
+        }, 400);
+
+    }
+
+});
