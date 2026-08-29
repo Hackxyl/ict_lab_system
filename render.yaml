@@ -2,6 +2,7 @@ services:
   - type: web
     name: ict-lab-system
     runtime: python
+
     buildCommand: ./build.sh
     startCommand: gunicorn config.wsgi:application
 
@@ -16,6 +17,4 @@ services:
         value: "False"
 
       - key: DATABASE_URL
-        fromDatabase:
-          name: kiangini_db
-          property: connectionString
+        sync: false
