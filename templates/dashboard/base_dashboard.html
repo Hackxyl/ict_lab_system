@@ -7,11 +7,16 @@
     <title>Kiangini ICT Dashboard</title>
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Shared site CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
     <!-- Dashboard CSS -->
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
@@ -24,89 +29,88 @@
 
 <body>
 
-<div class="dashboard-container">
 
-    <!-- ======================
-         TOP NAVBAR
-    ======================= -->
-    <header class="topbar">
 
-        <!-- LOGO -->
-        <div class="topbar-left">
-            <i class="fas fa-laptop-code brand-icon"></i>
-            <span class="brand">Kiangini ICT Lab</span>
-        </div>
+    <header class="header" id="header">
 
-        <!-- MOBILE MENU BUTTON -->
-        <button class="mobile-toggle" id="mobileToggle">
-            <i class="fas fa-bars"></i>
-        </button>
+       <div class="container nav-container">
 
-        <!-- NAVIGATION -->
-        <nav class="topbar-nav">
+           <a href="{% url 'home' %}" class="logo">
+               <img src="{% static 'images/logo.png' %}" alt="Kiangini ICT" loading="lazy" decoding="async">
+               <div class="logo-text">
+                   <h2>Kiangini ICT</h2>
+                   <small>Centre</small>
+               </div>
+           </a>
 
-            <a href="/" class="nav-item">
-                Home
-            </a>
+           <nav class="nav-menu" id="navMenu">
+               <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
 
-            {% if request.user.role == 'student' %}
+               {% if request.user.role == 'student' %}
+                   <a href="{% url 'student_dashboard' %}" class="active">Dashboard</a>
+                   <a href="{% url 'bookings:book_computer' %}">Book</a>
+                   <a href="{% url 'bookings:my_bookings' %}">Bookings</a>
+               {% elif request.user.role == 'officer' %}
+                   <a href="{% url 'officer_dashboard' %}" class="active">Dashboard</a>
+               {% else %}
+                   <a href="{% url 'admin_dashboard' %}" class="active">Dashboard</a>
+                   <a href="/admin/">Admin</a>
+               {% endif %}
 
-                <a href="{% url 'student_dashboard' %}" class="nav-item active">
-                    Dashboard
-                </a>
+               <a href="{% url 'announcements' %}">Announcements</a>
+           </nav>
 
-                <a href="{% url 'bookings:book_computer' %}" class="nav-item">
-                    Book
-                </a>
+           <div class="nav-actions">
+               <form method="post" action="{% url 'logout' %}" class="logout-nav-form">
+                   {% csrf_token %}
+                   <button class="btn-nav-logout" type="submit">
+                       <i class="fas fa-right-from-bracket"></i>
+                       Logout
+                   </button>
+               </form>
+           </div>
 
-                <a href="{% url 'bookings:my_bookings' %}" class="nav-item">
-                    Bookings
-                </a>
+           <button
+               class="mobile-toggle"
+               id="mobileMenuBtn"
+               aria-label="Toggle navigation"
+               aria-expanded="false"
+               aria-controls="mobileMenu">
+               <i class="fas fa-bars"></i>
+           </button>
 
-            {% elif request.user.role == 'officer' %}
-
-                <a href="{% url 'officer_dashboard' %}" class="nav-item active">
-                    Dashboard
-                </a>
-
-            {% else %}
-
-                <a href="{% url 'admin_dashboard' %}" class="nav-item active">
-                    Dashboard
-                </a>
-
-                <a href="/admin/" class="nav-item">
-                    Admin
-                </a>
-
-            {% endif %}
-
-            <a href="{% url 'announcements' %}" class="nav-item">
-                Announcements
-            </a>
-
-        </nav>
-
-        <!-- USER BAR -->
-        <div class="topbar-right">
-
-            <div class="user-box">
-                <i class="fas fa-user-circle"></i>
-                <span>
-                    {{ request.user.first_name|default:request.user.username }}
-                </span>
-            </div>
-
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button class="logout-btn" type="submit">
-                    <i class="fas fa-sign-out-alt"></i>
-                </button>
-            </form>
-
-        </div>
+       </div>
 
     </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+       <nav>
+           <a href="{% url 'home' %}"><i class="fas fa-house"></i>Home</a>
+
+           {% if request.user.role == 'student' %}
+               <a href="{% url 'student_dashboard' %}"><i class="fas fa-gauge-high"></i>Dashboard</a>
+               <a href="{% url 'bookings:book_computer' %}"><i class="fas fa-calendar-check"></i>Book</a>
+               <a href="{% url 'bookings:my_bookings' %}"><i class="fas fa-list"></i>Bookings</a>
+           {% elif request.user.role == 'officer' %}
+               <a href="{% url 'officer_dashboard' %}"><i class="fas fa-gauge-high"></i>Dashboard</a>
+           {% else %}
+               <a href="{% url 'admin_dashboard' %}"><i class="fas fa-gauge-high"></i>Dashboard</a>
+               <a href="/admin/"><i class="fas fa-user-shield"></i>Admin</a>
+           {% endif %}
+
+           <a href="{% url 'announcements' %}"><i class="fas fa-bullhorn"></i>Announcements</a>
+
+           <div class="mobile-divider"></div>
+
+           <form action="{% url 'logout' %}" method="POST" class="mobile-logout-form">
+               {% csrf_token %}
+               <button type="submit" class="mobile-logout-btn">
+                   <i class="fas fa-right-from-bracket"></i>
+                   Logout
+               </button>
+           </form>
+       </nav>
+    </div>
 
     <!-- ======================
          MAIN CONTENT
@@ -154,7 +158,8 @@
 
 </div>
 
-<!-- Dashboard JS -->
+<!-- Shared site JS -->
+<script src="{% static 'js/base.js' %}"></script>
 <script src="{% static 'js/dashboard.js' %}"></script>
 
 {% block extra_js %}{% endblock %}

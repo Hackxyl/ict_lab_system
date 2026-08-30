@@ -9,13 +9,18 @@
     <title>Create Account | Kiangini ICT Lab</title>
 
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!--Font Awesome-->
+    <!-- Font Awesome -->
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- CSS -->
+    <!-- Shared site CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <!-- Page CSS -->
     <link rel="stylesheet" href="{% static 'css/auth.css' %}">
 </head>
 
@@ -140,8 +145,6 @@
 
         <label for="password2">Confirm Password</label>
 
-        <i class="fas fa-eye password-toggle"></i>
-
         {% if errors.password2 %}
         <small class="field-error">{{ errors.password2 }}</small>
         {% endif %}
@@ -171,6 +174,7 @@
 
 </div>
 
+<script src="{% static 'js/base.js' %}"></script>
 <script src="{% static 'js/auth.js' %}"></script>
 
 </body>

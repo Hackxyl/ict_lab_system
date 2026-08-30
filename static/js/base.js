@@ -39,11 +39,13 @@ MOBILE SIDE MENU
 
 
 const mobileBtn =
-document.getElementById("mobileMenuBtn");
+document.getElementById("mobileMenuBtn") || document.getElementById("mobileToggle");
 
 
 const mobileMenu =
-document.getElementById("mobileMenu");
+document.getElementById("mobileMenu") || document.querySelector(".topbar-nav");
+
+const navMenu = mobileMenu;
 
 
 
@@ -58,6 +60,9 @@ OPEN / CLOSE MENU
 
 
 function toggleMenu(){
+
+
+    if(!mobileMenu || !mobileBtn) return;
 
 
     mobileMenu.classList.toggle(
@@ -208,12 +213,13 @@ if(
 mobileMenu &&
 mobileMenu.classList.contains("active") &&
 !mobileMenu.contains(e.target) &&
+mobileBtn &&
 !mobileBtn.contains(e.target)
-
+ 
 ){
 
 
-    closeMenu();
+   closeMenu();
 
 
 }
@@ -262,16 +268,24 @@ WINDOW RESIZE RESET
 window.addEventListener(
 "resize",
 ()=>{
-
+ 
 
 if(window.innerWidth > 992){
-
+ 
 
     closeMenu();
 
+}
+ 
+
+if(navMenu && window.innerWidth > 768){
+ 
+
+    navMenu.classList.remove("active");
+ 
 
 }
-
+ 
 
 });
 
